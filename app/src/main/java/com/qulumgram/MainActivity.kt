@@ -82,6 +82,7 @@ fun QulumgramApp() {
 
                 if (selectedTab == "Chats") {
                     ChatList(
+                        modifier = Modifier.weight(1f),
                         chats = sampleChats.filter {
                             it.name.contains(query, ignoreCase = true) ||
                                 it.message.contains(query, ignoreCase = true)
@@ -182,9 +183,9 @@ private fun TopBar(
 }
 
 @Composable
-private fun ChatList(chats: List<ChatPreview>) {
+private fun ChatList(chats: List<ChatPreview>, modifier: Modifier = Modifier) {
     LazyColumn(
-        modifier = Modifier.weight(1f),
+        modifier = modifier.fillMaxWidth(),
         contentPadding = PaddingValues(top = 8.dp, bottom = 12.dp)
     ) {
         item {
